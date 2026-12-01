@@ -9,7 +9,7 @@ def ask_groq(question):
     try:
         client = Groq(api_key=os.environ['GROQ_API_KEY'])
         response = client.chat.completions.create(
-            model=os.getenv('GROQ_MODEL', 'openai/gpt-oss-20b'),
+            model=os.getenv('GROQ_MODEL', 'openai/gpt-oss-120b'),
             messages=[{'role': 'system', 'content': 'Reply briefly in plain text suitable for speaking.'},
                       {'role': 'user', 'content': question}],
             max_completion_tokens=1024
